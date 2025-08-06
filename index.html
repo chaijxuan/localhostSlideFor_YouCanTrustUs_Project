@@ -1,0 +1,559 @@
+<!--
+Modern, Premium Presentation: Your Project’s Digital Safe Box
+Open in any browser. All code is self-contained (no external dependencies).
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Your Project’s Digital Safe Box Presentation</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    :root {
+      --cream: #f6f5f4;
+      --charcoal: #212121;
+      --blue: #1a237e;
+      --teal: #00bfae;
+      --gold: #ffd700;
+      --glass: rgba(255,255,255,0.7);
+      --glass-border: rgba(0,0,0,0.07);
+      --shadow: 0 8px 32px rgba(32,32,32,0.10);
+      --radius: 24px;
+      --transition: 0.4s cubic-bezier(.4,0,.2,1);
+    }
+    html, body {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      background: var(--cream);
+      color: var(--charcoal);
+      font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+      font-size: 20px;
+      min-height: 100vh;
+      width: 100vw;
+      overflow-x: hidden;
+    }
+    body {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+    .deck {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      width: 100vw;
+      position: relative;
+      background: var(--cream);
+    }
+    .slide {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      max-width: 900px;
+      min-height: 70vh;
+      margin: 2.5vh auto 0 auto;
+      padding: 3.5em 3em 2.5em 3em;
+      background: var(--glass);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1.5px solid var(--glass-border);
+      position: relative;
+      transition: opacity var(--transition), transform var(--transition);
+      opacity: 0;
+      transform: translateY(40px) scale(0.98);
+      z-index: 1;
+    }
+    .slide.active {
+      display: flex;
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      animation: fadeInUp 0.7s cubic-bezier(.4,0,.2,1);
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(40px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .slide-title {
+      font-size: 2.8em;
+      font-weight: 800;
+      letter-spacing: -1px;
+      color: var(--blue);
+      margin-bottom: 0.2em;
+      line-height: 1.1;
+    }
+    .slide-subtitle {
+      font-size: 1.3em;
+      font-weight: 500;
+      color: var(--teal);
+      margin-bottom: 1.2em;
+      margin-top: 0.2em;
+    }
+    .slide-content {
+      font-size: 1.15em;
+      color: var(--charcoal);
+      line-height: 1.6;
+      margin-bottom: 1.2em;
+    }
+    .hero {
+      align-items: center;
+      text-align: center;
+      background: linear-gradient(120deg, #e3f0ff 0%, #f6f5f4 100%);
+      box-shadow: none;
+      border: none;
+      padding-top: 5em;
+      padding-bottom: 5em;
+    }
+    .hero-logo {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #fff 60%, #e3f0ff 100%);
+      box-shadow: 0 4px 32px #00bfae22;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.5em;
+      color: var(--teal);
+      margin: 0 auto 1.2em auto;
+      border: 2.5px solid var(--teal);
+    }
+    .hero-headline {
+      font-size: 3.2em;
+      font-weight: 900;
+      color: var(--blue);
+      margin-bottom: 0.2em;
+      letter-spacing: -2px;
+    }
+    .hero-tagline {
+      font-size: 1.4em;
+      color: var(--gold);
+      font-weight: 600;
+      margin-bottom: 1.5em;
+      margin-top: 0.2em;
+    }
+    .hero-desc {
+      color: var(--charcoal);
+      font-size: 1.2em;
+      margin-bottom: 2em;
+    }
+    .section-divider {
+      width: 60%;
+      height: 3px;
+      background: linear-gradient(90deg, var(--teal) 0%, var(--gold) 100%);
+      margin: 2em auto 1.5em auto;
+      border-radius: 2px;
+      opacity: 0.7;
+    }
+    .callout {
+      background: linear-gradient(90deg, #fffbe6 0%, #e3f0ff 100%);
+      border-left: 6px solid var(--gold);
+      padding: 1em 1.5em;
+      margin: 1.2em 0;
+      border-radius: 10px;
+      color: var(--charcoal);
+      font-size: 1.08em;
+      font-weight: 500;
+      box-shadow: 0 2px 8px #ffd70022;
+    }
+    .highlight {
+      color: var(--teal);
+      font-weight: bold;
+      background: #e3f0ff;
+      padding: 0.1em 0.4em;
+      border-radius: 6px;
+    }
+    .icon {
+      font-size: 1.5em;
+      vertical-align: middle;
+      margin-right: 0.2em;
+    }
+    .benefit-list, .sector {
+      margin: 1.2em 0;
+      padding: 1em 1.5em;
+      background: #fff;
+      border-radius: 10px;
+      border-left: 4px solid var(--teal);
+      box-shadow: 0 2px 8px #00bfae11;
+    }
+    .sector {
+      border-left: 4px solid var(--gold);
+      background: #fffbe6;
+    }
+    .vs-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      margin-top: 1em;
+      font-size: 1em;
+      background: #fff;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px #1a237e11;
+    }
+    .vs-table th, .vs-table td {
+      border: none;
+      padding: 1em 0.8em;
+      text-align: left;
+    }
+    .vs-table th {
+      background: #e3f0ff;
+      color: var(--blue);
+      font-weight: 700;
+      font-size: 1.1em;
+    }
+    .vs-table td {
+      color: var(--charcoal);
+      border-top: 1px solid #f0f0f0;
+    }
+    .vs-table tr:first-child td {
+      border-top: none;
+    }
+    .cta {
+      background: linear-gradient(90deg, var(--gold) 0%, var(--teal) 100%);
+      color: var(--charcoal);
+      font-weight: bold;
+      font-size: 1.2em;
+      padding: 1em 2em;
+      border-radius: 12px;
+      margin-top: 2em;
+      box-shadow: 0 2px 12px #ffd70033;
+      display: inline-block;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: background var(--transition), color var(--transition), box-shadow var(--transition);
+    }
+    .cta:hover {
+      background: linear-gradient(90deg, var(--teal) 0%, var(--gold) 100%);
+      color: var(--blue);
+      box-shadow: 0 4px 24px #00bfae33;
+    }
+    .slide-progress {
+      position: fixed;
+      bottom: 2.5vh;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--glass);
+      color: var(--blue);
+      font-weight: 600;
+      font-size: 1.1em;
+      padding: 0.5em 1.2em;
+      border-radius: 16px;
+      box-shadow: 0 2px 8px #1a237e11;
+      z-index: 100;
+      letter-spacing: 1px;
+      user-select: none;
+      pointer-events: none;
+    }
+    /* Responsive */
+    @media (max-width: 900px) {
+      .slide, .hero { max-width: 98vw; padding: 2em 1em; }
+      .slide-title, .hero-headline { font-size: 2em; }
+      .hero-logo { width: 70px; height: 70px; font-size: 2em; }
+    }
+    @media (max-width: 600px) {
+      .slide, .hero { padding: 1em 0.2em; }
+      .slide-title, .hero-headline { font-size: 1.3em; }
+      .hero-logo { width: 48px; height: 48px; font-size: 1.2em; }
+      .slide-progress { font-size: 0.9em; padding: 0.3em 0.7em; }
+    }
+    /* Progressive reveal */
+    .reveal-next { opacity: 0; transform: translateY(20px); transition: opacity 0.5s, transform 0.5s; }
+    .reveal-next.visible { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+  <div class="deck">
+    <!-- 1. Hook Slide: Customer Pain Story -->
+    <section class="slide hero active">
+      <div class="hero-logo">😢</div>
+      <div class="hero-headline">"I lost RM50,000 to a renovation scammer."</div>
+      <div class="hero-tagline">Sarah, Homeowner in KL</div>
+      <div class="hero-desc">Sarah paid a contractor a big deposit. The work started, then stopped. The contractor disappeared. No refund. No recourse.<br><br><span class="highlight">This is the reality for thousands of Malaysians every year.</span></div>
+      <div style="margin:2em auto 0 auto; width:100%; max-width:320px;">
+        <!-- Placeholder for illustration -->
+        <svg viewBox="0 0 120 120" width="100%" height="120">
+          <ellipse cx="60" cy="60" rx="55" ry="55" fill="#e3f0ff"/>
+          <circle cx="60" cy="60" r="40" fill="#fff" stroke="#ffd700" stroke-width="3"/>
+          <ellipse cx="60" cy="80" rx="18" ry="8" fill="#ffd700" opacity="0.3"/>
+          <ellipse cx="48" cy="55" rx="5" ry="7" fill="#212121"/>
+          <ellipse cx="72" cy="55" rx="5" ry="7" fill="#212121"/>
+          <path d="M50 80 Q60 90 70 80" stroke="#212121" stroke-width="3" fill="none"/>
+        </svg>
+      </div>
+    </section>
+    <!-- 2. Problem Size: Market Stats -->
+    <section class="slide">
+      <div class="slide-title">🚨 The Problem: Rampant Project Scams</div>
+      <div class="section-divider"></div>
+      <div class="slide-content">Every year, <span class="highlight">over RM500 million</span> is lost to renovation and event scams in Malaysia.<br>Thousands of families and businesses are affected.</div>
+      <div style="margin:2em auto 0 auto; width:100%; max-width:420px;">
+        <!-- Simple bar chart (sample data) -->
+        <svg viewBox="0 0 420 120" width="100%" height="120">
+          <rect x="30" y="60" width="40" height="50" fill="#e3f0ff"/>
+          <rect x="90" y="40" width="40" height="70" fill="#ffd700"/>
+          <rect x="150" y="20" width="40" height="90" fill="#00bfae"/>
+          <rect x="210" y="80" width="40" height="30" fill="#e3f0ff"/>
+          <rect x="270" y="50" width="40" height="60" fill="#ffd700"/>
+          <rect x="330" y="30" width="40" height="80" fill="#00bfae"/>
+          <text x="50" y="115" text-anchor="middle" font-size="12" fill="#888">2018</text>
+          <text x="110" y="115" text-anchor="middle" font-size="12" fill="#888">2019</text>
+          <text x="170" y="115" text-anchor="middle" font-size="12" fill="#888">2020</text>
+          <text x="230" y="115" text-anchor="middle" font-size="12" fill="#888">2021</text>
+          <text x="290" y="115" text-anchor="middle" font-size="12" fill="#888">2022</text>
+          <text x="350" y="115" text-anchor="middle" font-size="12" fill="#888">2023</text>
+        </svg>
+        <div style="text-align:center; color:#888; font-size:0.95em; margin-top:0.5em;">Reported scam losses (RM millions, sample data)</div>
+      </div>
+    </section>
+    <!-- 3. Current Solutions Suck: Visual Comparison -->
+    <section class="slide">
+      <div class="slide-title">🛑 Why Current Solutions Fail</div>
+      <div class="section-divider"></div>
+      <div class="slide-content">Finding a contractor is easy. <span class="highlight">Staying safe is not.</span></div>
+      <div style="display:flex; gap:2em; justify-content:center; align-items:flex-start; flex-wrap:wrap; margin-top:2em;">
+        <div style="flex:1; min-width:220px;">
+          <div class="callout" style="background:#fffbe6; border-left:4px solid #ffd700;">Atap.co / Qanvast<br><span style="color:#888;">Just a directory. No payment protection.</span></div>
+          <div class="callout" style="background:#e3f0ff; border-left:4px solid #00bfae;">Recommend.my<br><span style="color:#888;">Great for small jobs. Not for big projects.</span></div>
+        </div>
+        <div style="flex:1; min-width:220px;">
+          <div class="callout" style="background:#fffbe6; border-left:4px solid #ffd700;">Yay / SecurePay<br><span style="color:#888;">Protects single payments only.</span></div>
+          <div class="callout" style="background:#e3f0ff; border-left:4px solid #00bfae;">Bank Loans<br><span style="color:#888;">Money goes to buyer, not contractor. No dispute help.</span></div>
+        </div>
+      </div>
+    </section>
+    <!-- 4. Our Solution: Visual -->
+    <section class="slide">
+      <div class="slide-title">🔐 Our Solution: The Digital Safe Box</div>
+      <div class="section-divider"></div>
+      <div class="slide-content">A secure digital escrow platform for milestone-based projects.<br>Funds are only released when work is done right.</div>
+      <div style="margin:2em auto 0 auto; width:100%; max-width:420px;">
+        <!-- Core solution visual (placeholder SVG) -->
+        <svg viewBox="0 0 420 120" width="100%" height="120">
+          <rect x="30" y="40" width="80" height="40" rx="16" fill="#00bfae" opacity="0.2"/>
+          <rect x="160" y="40" width="80" height="40" rx="16" fill="#ffd700" opacity="0.2"/>
+          <rect x="290" y="40" width="80" height="40" rx="16" fill="#1a237e" opacity="0.2"/>
+          <text x="70" y="65" text-anchor="middle" font-size="16" fill="#00bfae">Buyer</text>
+          <text x="200" y="65" text-anchor="middle" font-size="16" fill="#ffd700">Escrow</text>
+          <text x="330" y="65" text-anchor="middle" font-size="16" fill="#1a237e">Vendor</text>
+          <polyline points="110,60 160,60" stroke="#00bfae" stroke-width="4" fill="none" marker-end="url(#arrow)"/>
+          <polyline points="240,60 290,60" stroke="#ffd700" stroke-width="4" fill="none" marker-end="url(#arrow)"/>
+          <defs>
+            <marker id="arrow" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto" markerUnits="strokeWidth">
+              <path d="M0,0 L10,5 L0,10 Z" fill="#1a237e" />
+            </marker>
+          </defs>
+        </svg>
+        <div style="text-align:center; color:#888; font-size:0.95em; margin-top:0.5em;">Funds flow: Buyer → Escrow → Vendor</div>
+      </div>
+    </section>
+    <!-- 5. How It Works: 4-step process with icons/flow -->
+    <section class="slide">
+      <div class="slide-title">🔄 How It Works: 4 Simple Steps</div>
+      <div class="section-divider"></div>
+      <div style="display:flex; gap:2em; justify-content:center; align-items:flex-start; flex-wrap:wrap; margin-top:2em;">
+        <div style="flex:1; min-width:180px; text-align:center;">
+          <div class="icon" style="font-size:2em;">📝</div><br>
+          <b>1. Agree</b><br><span style="color:#888;">Scope, milestones, and price are set in contract.</span>
+        </div>
+        <div style="flex:1; min-width:180px; text-align:center;">
+          <div class="icon" style="font-size:2em;">💰</div><br>
+          <b>2. Fund</b><br><span style="color:#888;">Buyer funds milestone into escrow.</span>
+        </div>
+        <div style="flex:1; min-width:180px; text-align:center;">
+          <div class="icon" style="font-size:2em;">🔍</div><br>
+          <b>3. Deliver</b><br><span style="color:#888;">Vendor completes work and submits proof.</span>
+        </div>
+        <div style="flex:1; min-width:180px; text-align:center;">
+          <div class="icon" style="font-size:2em;">✅</div><br>
+          <b>4. Release</b><br><span style="color:#888;">Funds released only when buyer is satisfied.</span>
+        </div>
+      </div>
+    </section>
+    <!-- 6. Customer Journey: Before/After -->
+    <section class="slide">
+      <div class="slide-title">🧑‍💼 Customer Journey: Before & After</div>
+      <div class="section-divider"></div>
+      <div style="display:flex; gap:2em; justify-content:center; align-items:flex-start; flex-wrap:wrap; margin-top:2em;">
+        <div style="flex:1; min-width:220px;">
+          <div class="callout" style="background:#ffeaea; border-left:4px solid #e53935;">
+            <b>Before</b><br>
+            <ul style="color:#e53935;">
+              <li>Big deposit, no protection</li>
+              <li>Contractor disappears</li>
+              <li>Endless disputes</li>
+              <li>Lost money, lost trust</li>
+            </ul>
+          </div>
+        </div>
+        <div style="flex:1; min-width:220px;">
+          <div class="callout" style="background:#e3fbe6; border-left:4px solid #00bfae;">
+            <b>After</b><br>
+            <ul style="color:#00bfae;">
+              <li>Funds protected in escrow</li>
+              <li>Milestone-based payments</li>
+              <li>Dispute resolution support</li>
+              <li>Project finished, trust restored</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- 7. Why Us: Side-by-side competitor comparison -->
+    <section class="slide">
+      <div class="slide-title">🏆 Why Choose Us?</div>
+      <div class="section-divider"></div>
+      <div style="display:flex; gap:2em; justify-content:center; align-items:flex-start; flex-wrap:wrap; margin-top:2em;">
+        <div style="flex:1; min-width:220px;">
+          <div class="callout" style="background:#fffbe6; border-left:4px solid #ffd700;">Others<br><span style="color:#888;">Just a matchmaker. No payment security. No dispute help.</span></div>
+        </div>
+        <div style="flex:1; min-width:220px;">
+          <div class="callout" style="background:#e3f0ff; border-left:4px solid #00bfae;">Digital Safe Box<br><span style="color:#00bfae;">Full project protection, milestone payments, and fair mediation.</span></div>
+        </div>
+      </div>
+    </section>
+    <!-- 8. Market Opportunity: Chart -->
+    <section class="slide">
+      <div class="slide-title">📈 Market Opportunity</div>
+      <div class="section-divider"></div>
+      <div class="slide-content">Malaysia’s home renovation and event market is worth <span class="highlight">over RM10 billion</span> annually.<br>High-value, high-risk projects are underserved.</div>
+      <div style="margin:2em auto 0 auto; width:100%; max-width:420px;">
+        <!-- Market size pie chart (sample data) -->
+        <svg viewBox="0 0 120 120" width="120" height="120">
+          <circle r="50" cx="60" cy="60" fill="#e3f0ff"/>
+          <path d="M60,60 L60,10 A50,50 0 1,1 110,60 Z" fill="#ffd700"/>
+          <path d="M60,60 L110,60 A50,50 0 0,1 60,110 Z" fill="#00bfae"/>
+          <text x="80" y="40" font-size="12" fill="#212121">Renovation</text>
+          <text x="80" y="80" font-size="12" fill="#212121">Events</text>
+        </svg>
+        <div style="text-align:center; color:#888; font-size:0.95em; margin-top:0.5em;">Market breakdown (sample data)</div>
+      </div>
+    </section>
+    <!-- 9. Business Model: Revenue Flow -->
+    <section class="slide">
+      <div class="slide-title">💸 Business Model</div>
+      <div class="section-divider"></div>
+      <div class="slide-content">We earn a small fee on every milestone payment processed through our platform.<br>Additional revenue from premium dispute resolution and BNPL partnerships.</div>
+      <div style="margin:2em auto 0 auto; width:100%; max-width:420px;">
+        <!-- Revenue flow diagram (placeholder SVG) -->
+        <svg viewBox="0 0 420 80" width="100%" height="80">
+          <rect x="30" y="20" width="80" height="40" rx="16" fill="#00bfae" opacity="0.2"/>
+          <rect x="160" y="20" width="80" height="40" rx="16" fill="#ffd700" opacity="0.2"/>
+          <rect x="290" y="20" width="80" height="40" rx="16" fill="#1a237e" opacity="0.2"/>
+          <text x="70" y="45" text-anchor="middle" font-size="16" fill="#00bfae">Buyer</text>
+          <text x="200" y="45" text-anchor="middle" font-size="16" fill="#ffd700">Escrow</text>
+          <text x="330" y="45" text-anchor="middle" font-size="16" fill="#1a237e">Vendor</text>
+          <polyline points="110,40 160,40" stroke="#00bfae" stroke-width="4" fill="none" marker-end="url(#arrow)"/>
+          <polyline points="240,40 290,40" stroke="#ffd700" stroke-width="4" fill="none" marker-end="url(#arrow)"/>
+          <text x="160" y="15" font-size="12" fill="#888">Platform fee</text>
+          <defs>
+            <marker id="arrow" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto" markerUnits="strokeWidth">
+              <path d="M0,0 L10,5 L0,10 Z" fill="#1a237e" />
+            </marker>
+          </defs>
+        </svg>
+        <div style="text-align:center; color:#888; font-size:0.95em; margin-top:0.5em;">Revenue flows with each milestone</div>
+      </div>
+    </section>
+    <!-- 10. Traction/Validation: Testimonials -->
+    <section class="slide">
+      <div class="slide-title">🌟 Traction & Validation</div>
+      <div class="section-divider"></div>
+      <div class="slide-content">"I finally finished my renovation without stress. The escrow system gave me peace of mind."<br><b>- Sarah, Homeowner</b></div>
+      <div style="margin:2em auto 0 auto; width:100%; max-width:320px;">
+        <!-- Testimonial illustration -->
+        <svg viewBox="0 0 120 120" width="100%" height="120">
+          <ellipse cx="60" cy="60" rx="55" ry="55" fill="#e3f0ff"/>
+          <circle cx="60" cy="60" r="40" fill="#fff" stroke="#00bfae" stroke-width="3"/>
+          <ellipse cx="60" cy="80" rx="18" ry="8" fill="#00bfae" opacity="0.3"/>
+          <ellipse cx="48" cy="55" rx="5" ry="7" fill="#212121"/>
+          <ellipse cx="72" cy="55" rx="5" ry="7" fill="#212121"/>
+          <path d="M50 80 Q60 90 70 80" stroke="#212121" stroke-width="3" fill="none"/>
+        </svg>
+      </div>
+    </section>
+    <!-- 11. The Ask: CTA -->
+    <section class="slide hero">
+      <div class="hero-logo">🚀</div>
+      <div class="hero-headline">Join Us in Building Trust</div>
+      <div class="hero-tagline">Let’s make every project safe in Malaysia</div>
+      <button class="cta" onclick="window.location='mailto:contact@yourtrustsafe.com'">Partner With Us / Get Started</button>
+      <div style="margin-top:2em; color:var(--charcoal); font-size:1em;">Ready to protect your next project?</div>
+    </section>
+    <!-- 12. Contact Slide -->
+    <section class="slide hero">
+      <div class="hero-logo">📞</div>
+      <div class="hero-headline">Contact Us</div>
+      <div class="hero-tagline">Your Project’s Digital Safe Box</div>
+      <div class="hero-desc">Email: <a href="mailto:contact@yourtrustsafe.com" style="color:#00bfae;">contact@yourtrustsafe.com</a><br>Website: <a href="#" style="color:#00bfae;">www.yourtrustsafe.com</a></div>
+    </section>
+    <!-- Slide Progress Indicator -->
+    <div class="slide-progress" id="slide-progress"></div>
+  </div>
+  <script>
+    // Slide navigation logic
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    let current = 0;
+    function showSlide(idx, dir=0) {
+      slides.forEach((s,i) => {
+        s.classList.remove('active');
+        if (i === idx) s.classList.add('active');
+      });
+      revealNexts(idx);
+      updateProgress();
+    }
+    function nextSlide() {
+      if (current < slides.length-1) { current++; showSlide(current, 1); }
+    }
+    function prevSlide() {
+      if (current > 0) { current--; showSlide(current, -1); }
+    }
+    document.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') nextSlide();
+      if (e.key === 'ArrowLeft' || e.key === 'PageUp') prevSlide();
+    });
+    document.addEventListener('click', e => {
+      if (e.target.classList.contains('cta')) return;
+      if (e.clientX > window.innerWidth*0.7) nextSlide();
+      else if (e.clientX < window.innerWidth*0.3) prevSlide();
+    });
+    // Touch support
+    let touchStartX = null;
+    document.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; });
+    document.addEventListener('touchend', e => {
+      if (touchStartX === null) return;
+      let dx = e.changedTouches[0].clientX - touchStartX;
+      if (dx > 60) prevSlide();
+      else if (dx < -60) nextSlide();
+      touchStartX = null;
+    });
+    // Progressive reveal
+    function revealNexts(idx) {
+      const nexts = slides[idx].querySelectorAll('.reveal-next');
+      nexts.forEach((el,i) => {
+        el.classList.remove('visible');
+        setTimeout(() => el.classList.add('visible'), 400 + i*300);
+      });
+    }
+    // Slide progress
+    function updateProgress() {
+      const el = document.getElementById('slide-progress');
+      el.textContent = `Slide ${current+1} of ${slides.length}`;
+    }
+    // Initial
+    showSlide(0);
+    // Progressive reveal on click/space
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Enter') {
+        const nexts = slides[current].querySelectorAll('.reveal-next:not(.visible)');
+        if (nexts.length) nexts[0].classList.add('visible');
+        else nextSlide();
+      }
+    });
+  </script>
+</body>
+</html> 
